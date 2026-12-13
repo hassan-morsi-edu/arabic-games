@@ -120,22 +120,45 @@ function intro(){
  '<div class="rule"><b>الْوَاوُ (و)</b>: تَدُلُّ عَلَى الْمُشَارَكَةِ: تَجْمَعُ بَيْنَ شَيْئَيْنِ.</div>'+
  '<div class="rule"><b>ثُمَّ</b>: تَدُلُّ عَلَى التَّرْتِيبِ، الْأَوَّلُ ثُمَّ الثَّانِي.</div>'+
  '<div class="rule">٣ مَرَاحِلَ: اخْتَرْ، ثُمَّ رَتِّبْ، ثُمَّ أَجِبْ.</div>'+
+ '<div class="rule">جَدِيدٌ: بَعْدَ الِاخْتِيَارِ سَأَسْأَلُكَ: لِمَاذَا؟ اِشْرَحْ سَبَبَ إِجَابَتِكَ.</div>'+
  '<button class="c2 next" id="go">هَيَّا نَبْدَأْ</button></div>'));
  document.getElementById("go").onclick=function(){st.started=true;render()};
 }
 function r1(){
  var q=P1[st.i];
  var c=$('<div class="card"><span class="tag">اِمْلَأِ الْفَرَاغَ بِحَرْفِ الْعَطْفِ</span><div class="q"><span>'+q.s[0]+'</span><span class="blank" id="bl">؟</span><span>'+q.s[1]+'</span></div>'+
- '<div class="row"><button class="c1" data-v="و">و</button><button class="c2" data-v="ثم">ثُمَّ</button></div><div class="fb" id="fb"></div></div>');
+ '<div class="row"><button class="c1" data-v="و">و</button><button class="c2" data-v="ثم">ثُمَّ</button></div><div id="why"></div><div class="fb" id="fb"></div></div>');
  app.appendChild(c);
  var bs=c.querySelectorAll("button[data-v]");
  bs.forEach(function(b){b.onclick=function(){
   if(st.locked)return;st.locked=true;
-  var ok=b.getAttribute("data-v")==q.a, bl=document.getElementById("bl"), fb=document.getElementById("fb");
-  if(ok){good();st.right[0]++;bl.textContent=W[q.a];bl.className="blank ok";b.classList.add("pop");fb.className="fb ok";fb.textContent="أَحْسَنْتَ! "+RULE[q.a]}
-  else{bad();b.classList.add("shake");bl.textContent=W[q.a];bl.className="blank ok";fb.className="fb no";fb.textContent="الصَّوَابُ: "+W[q.a]+". "+RULE[q.a]}
-  hud();bs.forEach(function(x){x.disabled=true});
-  var nb=$('<button class="next c2" id="nx">التَّالِي</button>');c.appendChild(nb);nb.onclick=next;
+  var picked=b.getAttribute("data-v");
+  bs.forEach(function(x){x.disabled=true});b.classList.add("pop");
+  var w=$('<div class="card blue" style="margin-top:14px;padding:12px"><span class="tag">قَبْلَ أَنْ أُخْبِرَكَ بِالنَّتِيجَةِ</span><div class="q" style="font-size:24px;margin:8px 0">اِشْرَحْ لِي: لِمَاذَا هَذَا الْحَرْفُ؟</div><div id="ro"></div></div>');
+  document.getElementById("why").appendChild(w);
+  var ro=w.querySelector("#ro");
+  [["و","لِأَنَّ الْجُمْلَةَ تَجْمَعُ بَيْنَ شَيْئَيْنِ (الْمُشَارَكَة)"],["ثم","لِأَنَّ فِي الْجُمْلَةِ حَدَثَيْنِ مُرَتَّبَيْنِ (التَّرْتِيب)"]].forEach(function(pair){
+   var rb=document.createElement("button");rb.className="opt";rb.setAttribute("data-r",pair[0]);rb.textContent=pair[1];
+   rb.onclick=function(){
+    var reason=rb.getAttribute("data-r");
+    var okL=picked==q.a, okR=reason==q.a;
+    Array.prototype.forEach.call(ro.children,function(x){x.disabled=true});
+    if(okR){rb.classList.add("good");st.score+=5}
+    else{rb.classList.add("bad","shake");ro.querySelector('button[data-r="'+q.a+'"]').classList.add("good")}
+    var bl=document.getElementById("bl"),fb=document.getElementById("fb");
+    bl.textContent=W[q.a];bl.className="blank ok";
+    if(okL){good();st.right[0]++}else{bad();b.classList.remove("pop");b.classList.add("shake")}
+    fb.className="fb "+(okL?"ok":"no");
+    var msg;
+    if(okL&&okR)msg="أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ وَسَبَبٌ صَحِيحٌ. "+RULE[q.a];
+    else if(okL)msg="الْحَرْفُ صَحِيحٌ، وَالسَّبَبُ: "+RULE[q.a];
+    else if(okR)msg="سَبَبُكَ صَحِيحٌ، لَكِنَّ الصَّوَابَ هُنَا: "+W[q.a]+". "+RULE[q.a];
+    else msg="الصَّوَابُ: "+W[q.a]+". "+RULE[q.a];
+    fb.textContent=msg;
+    hud();
+    var nb=$('<button class="next c2" id="nx">التَّالِي</button>');c.appendChild(nb);nb.onclick=next;
+   };
+   ro.appendChild(rb)});
  }});
 }
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
