@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي نجم العربية: الكلمة والجملة - الصف الرابع</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;color:#1d3557;
+background-color:#fffdf2;background-image:linear-gradient(#cfe3f5 1px,transparent 1px);background-size:100% 38px;min-height:100vh;
+font-size:22px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+header{background:#1d3557;color:#fff;border-radius:18px;padding:10px 14px;text-align:center;border-bottom:6px solid #f4a261}
+header small{display:block;font-size:15px;opacity:.9}
+header h1{margin:0;font-size:26px}
+header .sub{font-size:17px;color:#ffd97a;font-weight:700}
+.bar{display:flex;gap:8px;justify-content:space-between;margin:12px 0}
+.pill{flex:1;background:#fff;border:3px solid #457b9d;border-radius:14px;text-align:center;font-size:18px;padding:2px 4px;font-weight:700}
+.card{background:#fff;border:4px solid #e76f51;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 5px 0 #e9c46a}
+.card.blue{border-color:#2a9d8f}
+.q{font-size:26px;font-weight:700;text-align:center;margin:8px 0 6px}
+.sent{font-size:25px;font-weight:700;text-align:center;background:#f1faff;border:3px dashed #457b9d;border-radius:16px;padding:10px 14px;margin:6px 0 14px}
+button{font-family:inherit;font-size:28px;font-weight:700;border:0;border-radius:18px;padding:12px 22px;min-height:60px;cursor:pointer;color:#fff;background:#457b9d;box-shadow:0 5px 0 #1d3557}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #1d3557}
+button.opt{display:block;width:100%;margin:10px 0;text-align:center;font-size:23px;background:#fff;color:#1d3557;border:3px solid #457b9d;box-shadow:0 4px 0 #457b9d;line-height:1.5}
+button.good{background:#d8f3dc!important;border-color:#2a9d8f!important;box-shadow:0 4px 0 #2a9d8f!important}
+button.bad{background:#ffd6d6!important;border-color:#d62828!important;box-shadow:0 4px 0 #d62828!important}
+button:disabled{cursor:default;opacity:.85}
+.hero{font-size:70px;text-align:center}
+.next{display:block;margin:14px auto 0}
+.tag{display:inline-block;background:#e9c46a;color:#1d3557;border-radius:12px;padding:0 12px;font-size:18px;font-weight:700}
+.fb{min-height:62px;margin-top:12px;font-size:21px;text-align:center;font-weight:700}
+.fb.ok{color:#1b7f5c}.fb.no{color:#c1121f}
+.timer{height:16px;background:#eee;border-radius:10px;overflow:hidden;border:2px solid #457b9d;margin:8px 0}
+.timer>div{height:100%;background:#2a9d8f;width:100%;transition:width .2s linear}
+.lvl{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.lvl span{background:#fff;border:3px solid #457b9d;border-radius:14px;padding:4px 10px;font-size:17px;font-weight:700}
+.lvl span.on{background:#e9c46a}
+.stars{font-size:56px;text-align:center;letter-spacing:6px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#1d3557;color:#fff;text-align:center;font-size:14px;padding:5px}
+.boy{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<small>مدرسة السلم الرابعة</small>
+<h1>تحدي نجم العربية</h1>
+<div class="sub">الكلمة والجملة · الصف الرابع</div>
+</header>
+<div class="bar">
+<div class="pill" id="pLevel">المستوى 1 من 3</div>
+<div class="pill" id="pScore">النقاط: 0</div>
+<div class="pill" id="pQ">السؤال 1 من 4</div>
+</div>
+<div id="app"></div>
+</div>
+<footer>إعداد الأستاذ حسن مرسي · الصف الرابع</footer>
+<script>
+var LEVELS=[
+{name:"الجملة الاسمية",icon:"١",intro:"الجملة الاسمية تبدأ باسم، وركناها المبتدأ والخبر.",qs:[
+ {s:"العلمُ مفيدٌ للإنسانِ.",q:"ما المبتدأ في الجملة؟",o:["العلمُ","مفيدٌ","للإنسانِ","مفيدٌ للإنسانِ"],a:0,why:"المبتدأ هو الاسم الذي نبدأ به الجملة الاسمية: «العلمُ»."},
+ {s:"غرفةُ الصفِّ نظيفةٌ ومرتبةٌ.",q:"ما الخبر في الجملة؟",o:["غرفةُ","الصفِّ","نظيفةٌ ومرتبةٌ","غرفةُ الصفِّ"],a:2,why:"الخبر يخبر عن المبتدأ: «نظيفةٌ ومرتبةٌ»."},
+ {s:"",q:"أيُّ الجمل الآتية جملةٌ اسميةٌ؟",o:["أشكرُ من يساعدني.","يحبُّ الناسُ المتواضعَ.","الصدقُ زينةُ الأخلاقِ.","التفتَ الجميعُ إلى الجهةِ."],a:2,why:"«الصدقُ زينةُ الأخلاقِ» بدأت باسم، فهي جملة اسمية."},
+ {s:"",q:"ركنا الجملة الاسمية هما:",o:["الفعل والفاعل","المضاف والمضاف إليه","الفاعل والمفعول به","المبتدأ والخبر"],a:3,why:"الجملة الاسمية ركناها المبتدأ والخبر."}
+]},
+{name:"الاسم المجرور بحرف الجر",icon:"٢",intro:"حرف الجر يجرّ الاسم الذي بعده، وعلامة جره الكسرة.",qs:[
+ {s:"يعيش الجملُ في الصحراءِ.",q:"ما الاسم المجرور بحرف الجر؟",o:["الجملُ","الصحراءِ","يعيش","في"],a:1,why:"«الصحراءِ» اسم مجرور بحرف الجر «في»."},
+ {s:"رسمت فاطمةُ اللوحةَ بالألوانِ.",q:"ما الاسم المجرور بحرف الجر؟",o:["فاطمةُ","اللوحةَ","الألوانِ","رسمت"],a:2,why:"«الألوانِ» اسم مجرور بحرف الجر «الباء»."},
+ {s:"علقت اللوحةَ على جدارِ غرفتِها.",q:"ما حرف الجر في الجملة؟",o:["اللوحةَ","جدارِ","غرفتِها","على"],a:3,why:"«على» حرف جر، وجرّت الاسم الذي بعدها: «جدارِ»."},
+ {s:"",q:"أيُّ الجمل الآتية بها اسمٌ مجرور بحرف الجر؟",o:["سافر الجملُ في الصحراءِ.","شرب الجملُ الماءَ.","سقى الراعي الجملَ.","الجملُ حيوانٌ مجترٌّ."],a:0,why:"«في الصحراءِ»: «في» حرف جر و«الصحراءِ» اسم مجرور."}
+]},
+{name:"المضاف إليه",icon:"٣",intro:"المضاف إليه اسم يأتي بعد اسم ناكرة ليعرّفه أو يوضحه، ويكون مجرورًا دائمًا.",qs:[
+ {s:"أستمعُ لشرحِ المعلمِ.",q:"ما المضاف إليه في الجملة؟",o:["أستمعُ","شرحِ","المعلمِ","الدرسِ"],a:2,why:"«المعلمِ» جاءت بعد «شرحِ» فوضحتها؛ إذن هي المضاف إليه."},
+ {s:"الالتزامُ بإشاراتِ المرورِ يقلل من الحوادثِ.",q:"ما المضاف إليه في الجملة؟",o:["الالتزامُ","بإشاراتِ","المرورِ","الحوادثِ"],a:2,why:"«المرورِ» مضاف إليه مجرور، جاء بعد «إشاراتِ» فحددها."},
+ {s:"",q:"أيُّ الجمل الآتية تحتوي مضافًا إليه؟",o:["شجرةُ البرتقالِ مثمرةٌ.","القراءةُ مفيدةٌ.","العلمُ نورٌ.","الصفُّ نظيفٌ."],a:0,why:"«البرتقالِ» مضاف إليه مجرور وضّح «شجرة»."},
+ {s:"",q:"المضاف إليه يكون دائمًا:",o:["مرفوعًا","مجرورًا","منصوبًا","حسب موقعه"],a:1,why:"قاعدة ثابتة: المضاف إليه يكون مجرورًا دائمًا."}
+]}
+];
+var QT=20, li=0, qi=0, score=0, tleft=QT, timerId=null, lock=false;
+var app=document.getElementById("app");
+function snd(f,d,type){try{var c=new (window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}}
+function sGood(){snd(660,0.15);setTimeout(function(){snd(880,0.25);},120);}
+function sBad(){snd(220,0.3,"sawtooth");}
+function sWin(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){snd(f,0.3);},i*160);});}
+function sTick(){snd(1200,0.05,"square");}
+function pills(){document.getElementById("pLevel").textContent="المستوى "+(li+1)+" من 3";document.getElementById("pScore").textContent="النقاط: "+score;document.getElementById("pQ").textContent="السؤال "+(qi+1)+" من 4";}
+function lvlBar(){var h='<div class="lvl">';for(var i=0;i<3;i++){h+='<span class="'+(i===li?'on':'')+'">'+LEVELS[i].icon+' '+LEVELS[i].name+'</span>';}return h+'</div>';}
+function start(){li=0;qi=0;score=0;app.innerHTML='<div class="card pop"><div class="hero"><span class="boy"><svg viewBox="0 0 120 120" width="90" height="90"><circle cx="60" cy="42" r="26" fill="#ffd9b3"/><path d="M34 40 Q34 14 60 14 Q86 14 86 40 Q86 32 74 30 Q60 20 46 30 Q34 32 34 40Z" fill="#4a2c14"/><circle cx="51" cy="42" r="3.5" fill="#1d3557"/><circle cx="69" cy="42" r="3.5" fill="#1d3557"/><path d="M50 54 Q60 62 70 54" stroke="#1d3557" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="34" y="70" width="52" height="42" rx="16" fill="#457b9d"/><path d="M34 84 L20 100 M86 84 L100 100" stroke="#457b9d" stroke-width="10" stroke-linecap="round"/><polygon points="60,74 63,81 70,81 64.5,85.5 66.5,92 60,88 53.5,92 55.5,85.5 50,81 57,81" fill="#ffd97a"/></svg></span></div><p class="q">يا بطل، أنت نجم العربية اليوم!</p><p style="text-align:center">ثلاثة مستويات من دروس الكلمة والجملة: أجب قبل انتهاء الوقت، واجمع النقاط والنجوم.</p>'+lvlBar()+'<button class="next" onclick="levelIntro()">ابدأ التحدي</button></div>';pills();}
+function levelIntro(){var L=LEVELS[li];pills();app.innerHTML='<div class="card blue pop"><div class="hero">'+L.icon+'</div><p class="q">المستوى '+(li+1)+': '+L.name+'</p><p style="text-align:center"><span class="tag">تذكر</span> '+L.intro+'</p><button class="next" onclick="showQ()">ابدأ الأسئلة</button></div>';}
+function showQ(){lock=false;var L=LEVELS[li],Q=L.qs[qi];pills();var h='<div class="card pop"><div class="timer"><div id="tbar"></div></div>';if(Q.s)h+='<div class="sent">«'+Q.s+'»</div>';h+='<p class="q">'+Q.q+'</p>';for(var i=0;i<4;i++){h+='<button class="opt" data-i="'+i+'" onclick="pick('+i+')">'+Q.o[i]+'</button>';}h+='<div class="fb" id="fb"></div></div>';app.innerHTML=h;tleft=QT;drawT();timerId=setInterval(tick,200);}
+function drawT(){var b=document.getElementById("tbar");if(b){b.style.width=(tleft/QT*100)+"%";b.style.background=tleft>8?"#2a9d8f":(tleft>4?"#e9c46a":"#d62828");}}
+function tick(){tleft=Math.max(0,tleft-0.2);drawT();if(tleft<=5&&tleft>0)sTick();if(tleft<=0){clearInterval(timerId);timeout();}}
+function timeout(){if(lock)return;lock=true;var Q=LEVELS[li].qs[qi];mark(Q.a,-1);document.getElementById("fb").innerHTML='<span class="fb no">انتهى الوقت! الإجابة: '+Q.o[Q.a]+'<br>'+Q.why+'</span>';sBad();cont();}
+function pick(i){if(lock)return;lock=true;clearInterval(timerId);var Q=LEVELS[li].qs[qi];var ok=(i===Q.a);mark(Q.a,i);var fb=document.getElementById("fb");if(ok){var pts=10+Math.round(tleft);score+=pts;fb.innerHTML='<span class="fb ok">✔ أحسنت يا نجم! +'+pts+' نقطة<br>'+Q.why+'</span>';sGood();}else{fb.innerHTML='<span class="fb no">✘ الإجابة الصحيحة: '+Q.o[Q.a]+'<br>'+Q.why+'</span>';sBad();}pills();cont();}
+function mark(a,i){var bs=document.querySelectorAll("button.opt");for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(k===a)bs[k].classList.add("good");if(k===i&&i!==a)bs[k].classList.add("bad");}}
+function cont(){var last=(qi===3);var b=document.createElement("button");b.className="next";b.textContent=last?"أنهِ المستوى ⭐":"السؤال التالي ⬅";b.onclick=nextQ;app.querySelector(".card").appendChild(b);}
+function nextQ(){qi++;if(qi>3){qi=0;levelDone();}else{showQ();}}
+function levelDone(){var last=(li===2);sWin();if(last){finalS();return;}app.innerHTML='<div class="card pop"><div class="hero">★</div><p class="q">أكملت مستوى «'+LEVELS[li].name+'»!</p><p style="text-align:center">نقاطك الآن: <b>'+score+'</b></p>'+lvlBar()+'<button class="next" onclick="li++;levelIntro()">المستوى التالي</button></div>';}
+function finalS(){var st=score>=190?3:(score>=140?2:1);var s="";for(var i=0;i<3;i++)s+=i<st?"⭐":"☆";app.innerHTML='<div class="card pop"><div class="hero"><span class="boy"><svg viewBox="0 0 120 120" width="90" height="90"><circle cx="60" cy="42" r="26" fill="#ffd9b3"/><path d="M34 40 Q34 14 60 14 Q86 14 86 40 Q86 32 74 30 Q60 20 46 30 Q34 32 34 40Z" fill="#4a2c14"/><circle cx="51" cy="42" r="3.5" fill="#1d3557"/><circle cx="69" cy="42" r="3.5" fill="#1d3557"/><path d="M50 54 Q60 62 70 54" stroke="#1d3557" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="34" y="70" width="52" height="42" rx="16" fill="#457b9d"/><path d="M34 84 L20 100 M86 84 L100 100" stroke="#457b9d" stroke-width="10" stroke-linecap="round"/><polygon points="60,74 63,81 70,81 64.5,85.5 66.5,92 60,88 53.5,92 55.5,85.5 50,81 57,81" fill="#ffd97a"/></svg></span></div><p class="q">انتهى التحدي!</p><div class="stars">'+s+'</div><p style="text-align:center">نتيجتك النهائية: <b>'+score+'</b> نقطة</p><p style="text-align:center">راجع دروس «الكلمة والجملة» وحاول جمع ثلاث نجوم.</p><button class="next" onclick="start()">العب مرة أخرى</button></div>';}
+// QA self-test: ?qa=1 auto-plays with correct answers
+function qa(){if(location.search.indexOf("qa=1")<0)return false;return true;}
+if(qa()){QT=99;}
+start();
+if(qa()){setTimeout(function(){levelIntro();var step=function(){if(li>2||document.querySelector(".stars"))return;var btns=document.querySelectorAll("button.opt");if(btns.length){var Q=LEVELS[li].qs[qi];pick(Q.a);setTimeout(function(){var n=app.querySelector("button.next");if(n)n.click();setTimeout(step,250);},250);}else{var n=app.querySelector("button.next");if(n){n.click();setTimeout(step,250);}}};setTimeout(step,400);},400);}
+</script>
+</body>
+</html>
